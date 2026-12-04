@@ -154,7 +154,7 @@ export default function Home() {
 
       <main id="lift-main" tabIndex={-1}>
         <section className="lift-hero" aria-labelledby="lift-title">
-          <div className="lift-hero-image"><picture><source media="(max-width: 1000px)" srcSet={photo("hero-portrait")} /><Photo name="hero" alt={t("Athlete training with weights")} hero /></picture></div>
+          <div className="lift-hero-image"><picture><source media="(max-width: 1000px)" srcSet={photo("hero-man-portrait")} /><Photo name="hero-man" alt={t("Athlete training with weights")} hero /></picture></div>
           <div className="lift-hero-shade" />
           <div className="lift-intro">
             <p className="lift-label">{t('Strength · Conditioning · Mobility')}</p>
