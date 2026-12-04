@@ -243,7 +243,7 @@
   .lift-header { padding-inline: 12px; }
   .lift-header-actions { gap: 5px; }
   .lift-header .lift-btn { padding-inline: 8px; }
-  .lift-weight-track { inset-block-start: 70%; opacity: .72; width: 67px; }
+  .lift-weight-track { inset-block-start: 70%; opacity: .72; width: clamp(80px, 22vw, 94px); }
   .lift-hero-image img { object-position: 70% top; }
   [dir="rtl"] .lift-hero-shade { background: linear-gradient(0deg,#171310 2%,#171310ed 24%,#17131073 57%,transparent 100%); }
   [dir="rtl"] .lift-floats { inset-inline: 18px; }
