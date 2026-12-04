@@ -1,30 +1,37 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
-/**
- * Initializes Lenis smooth scrolling for the document.
- * Respects prefers-reduced-motion by skipping smoothing entirely.
- */
 export function useSmoothScroll() {
+  const instance = useRef<Lenis | null>(null);
+
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const lenis = new Lenis({ duration: 0.8, smoothWheel: true });
+      instance.current = lenis;
+      const tick = (seconds: number) => lenis.raf(seconds * 1000);
 
-  const lenis = new Lenis({
-  duration: 0.8,
-  smoothWheel: true,
-});;
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tick);
 
-    let rafId: number;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
+      return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+        instance.current = null;
+      };
+    });
+    return () => media.revert();
   }, []);
+
+  return (target: HTMLElement) => {
+    if (instance.current) {
+      // Lenis applies scroll-margin and shares its clock with ScrollTrigger.
+      instance.current.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: 'instant' });
+    }
+  };
 }

@@ -121,7 +121,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Renee Castillo',
     role: 'Member since 2023',
     quote:
-      'Pulse rebuilt how I think about training. The programming actually adapts to how I recover, not just a fixed calendar.',
+      'The programming actually adapts to how I recover, not just a fixed calendar.',
     rating: 5,
   },
   {

@@ -2,8 +2,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 
+import { useLanguage } from "../useLanguage";
+
 export function Register() {
 
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
 
@@ -163,7 +166,7 @@ export function Register() {
 
 
     setSuccess(
-      "🎉 Account created successfully!"
+      "Form validated. Account creation is a preview."
     );
 
 
@@ -190,12 +193,12 @@ export function Register() {
 
 
         <h1 className="mb-2 text-3xl font-bold text-white">
-          Create account
+          {t('Create account')}
         </h1>
 
 
         <p className="mb-8 text-white/60">
-          Join Pulse and start your fitness journey
+          {t('Preview the Liftform registration form.')}
         </p>
 
 
@@ -204,7 +207,7 @@ export function Register() {
 
           <p className="mb-5 rounded-xl bg-green-500/20 p-3 text-green-300">
 
-            {success}
+            {t(success)}
 
           </p>
 
@@ -228,7 +231,7 @@ export function Register() {
 
               name="firstName"
 
-              placeholder="First name"
+              placeholder={t("First name")} aria-label={t("First name")}
 
               value={form.firstName}
 
@@ -243,7 +246,7 @@ export function Register() {
 
               <p className="mt-2 text-sm text-red-400">
 
-                {errors.firstName}
+                {t(errors.firstName)}
 
               </p>
 
@@ -263,7 +266,7 @@ export function Register() {
 
               name="lastName"
 
-              placeholder="Last name"
+              placeholder={t("Last name")} aria-label={t("Last name")}
 
               value={form.lastName}
 
@@ -278,7 +281,7 @@ export function Register() {
 
               <p className="mt-2 text-sm text-red-400">
 
-                {errors.lastName}
+                {t(errors.lastName)}
 
               </p>
 
@@ -298,7 +301,7 @@ export function Register() {
 
               name="email"
 
-              placeholder="Email"
+              placeholder={t("Email")} aria-label={t("Email")}
 
               value={form.email}
 
@@ -313,7 +316,7 @@ export function Register() {
 
               <p className="mt-2 text-sm text-red-400">
 
-                {errors.email}
+                {t(errors.email)}
 
               </p>
 
@@ -333,7 +336,7 @@ export function Register() {
 
               name="password"
 
-              placeholder="Password"
+              placeholder={t("Password")} aria-label={t("Password")}
 
               value={form.password}
 
@@ -348,7 +351,7 @@ export function Register() {
 
               <p className="mt-2 text-sm text-red-400">
 
-                {errors.password}
+                {t(errors.password)}
 
               </p>
 
@@ -368,7 +371,7 @@ export function Register() {
 
               name="confirmPassword"
 
-              placeholder="Confirm password"
+              placeholder={t("Confirm password")} aria-label={t("Confirm password")}
 
               value={form.confirmPassword}
 
@@ -383,7 +386,7 @@ export function Register() {
 
               <p className="mt-2 text-sm text-red-400">
 
-                {errors.confirmPassword}
+                {t(errors.confirmPassword)}
 
               </p>
 
@@ -404,7 +407,7 @@ export function Register() {
 
           >
 
-            Create account
+            {t('Create account')}
 
           </button>
 
@@ -419,18 +422,18 @@ export function Register() {
         <p className="mt-6 text-center text-sm text-white/60">
 
 
-          Already have an account?
+          {t('Already have an account?')}
 
 
           <Link
 
             to="/login"
 
-            className="ml-2 text-[var(--color-accent-lime)]"
+            className="ms-2 text-[var(--color-accent-lime)]"
 
           >
 
-            Login
+            {t('Login')}
 
           </Link>
 

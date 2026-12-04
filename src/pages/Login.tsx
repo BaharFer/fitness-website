@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+import { useLanguage } from "../useLanguage";
+
 export function Login() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -71,7 +74,7 @@ export function Login() {
 
 
     setSuccess(
-      "🎉 Login successful!"
+      "Form validated. Account access is a preview."
     );
 
 
@@ -87,17 +90,17 @@ export function Login() {
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
 
         <h1 className="mb-2 text-3xl font-bold text-white">
-          Welcome back
+          {t('Welcome back')}
         </h1>
 
         <p className="mb-8 text-white/60">
-          Login to your account
+          {t('Preview the Liftform sign-in form.')}
         </p>
 
 
         {success && (
           <p className="mb-5 rounded-xl bg-green-500/20 p-3 text-green-300">
-            {success}
+            {t(success)}
           </p>
         )}
 
@@ -113,7 +116,7 @@ export function Login() {
             <input
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder={t("Email")} aria-label={t("Email")}
               value={form.email}
               onChange={handleChange}
               className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[var(--color-accent-lime)]"
@@ -121,7 +124,7 @@ export function Login() {
 
             {errors.email && (
               <p className="mt-2 text-sm text-red-400">
-                {errors.email}
+                {t(errors.email)}
               </p>
             )}
 
@@ -134,7 +137,7 @@ export function Login() {
             <input
               type="password"
               name="password"
-              placeholder="Password"
+              placeholder={t("Password")} aria-label={t("Password")}
               value={form.password}
               onChange={handleChange}
               className="w-full rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white outline-none transition placeholder:text-white/40 focus:border-[var(--color-accent-lime)]"
@@ -142,7 +145,7 @@ export function Login() {
 
             {errors.password && (
               <p className="mt-2 text-sm text-red-400">
-                {errors.password}
+                {t(errors.password)}
               </p>
             )}
 
@@ -154,7 +157,7 @@ export function Login() {
             type="submit"
             className="w-full rounded-xl bg-[var(--color-accent-lime)] py-3 font-semibold text-black transition hover:scale-[1.02]"
           >
-            Login
+            {t('Login')}
           </button>
 
 
@@ -163,13 +166,13 @@ export function Login() {
 
         <p className="mt-6 text-center text-sm text-white/60">
 
-          Don't have an account?
+          {t("Don't have an account?")}
 
           <Link
             to="/register"
-            className="ml-2 text-[var(--color-accent-lime)]"
+            className="ms-2 text-[var(--color-accent-lime)]"
           >
-            Register
+            {t('Register')}
           </Link>
 
         </p>
