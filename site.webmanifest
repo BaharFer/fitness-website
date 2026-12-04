@@ -1,12 +1,11 @@
 {
-  "name": "Pulse — Train Smart. Live Better.",
-  "short_name": "Pulse",
-  "description": "Science-backed training programs, elite coaching, and a community that pushes you beyond your limits.",
-  "start_url": "/",
+  "name": "Liftform — Training & Coaching",
+  "short_name": "Liftform",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0D0F14",
-  "theme_color": "#0D0F14",
+  "background_color": "#f7f4ed",
+  "theme_color": "#f7f4ed",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
